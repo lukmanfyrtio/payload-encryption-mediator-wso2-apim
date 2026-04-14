@@ -1,18 +1,18 @@
-package org.swamedia.apincentrum.handlers;
+package org.lukman.mediators;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
 import org.apache.synapse.MessageContext;
 import org.apache.synapse.SynapseException;
 import org.apache.synapse.commons.json.JsonUtil;
 import org.apache.synapse.core.axis2.Axis2MessageContext;
 import org.apache.synapse.mediators.AbstractMediator;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.json.JSONObject;
 
-public class EncryptPayloadHandler extends AbstractMediator{
+public class EncryptPayloadMediator extends AbstractMediator {
     private String secretKey;
 
-	private static final Log log = LogFactory.getLog(EncryptPayloadHandler.class);
+	private static final Log log = LogFactory.getLog(EncryptPayloadMediator.class);
 
 	@Override
 	public boolean mediate(MessageContext messageContext) {

@@ -1,4 +1,4 @@
-package org.swamedia.apincentrum.handlers;
+package org.lukman.mediators;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -9,10 +9,10 @@ import org.apache.synapse.core.axis2.Axis2MessageContext;
 import org.apache.synapse.mediators.AbstractMediator;
 import org.json.JSONObject;
 
-public class DecryptPayloadHandler extends AbstractMediator {
+public class DecryptPayloadMediator extends AbstractMediator {
     private String secretKey;
 
-	private static final Log log = LogFactory.getLog(DecryptPayloadHandler.class);
+	private static final Log log = LogFactory.getLog(DecryptPayloadMediator.class);
 
 	@Override
 	public boolean mediate(MessageContext messageContext) {

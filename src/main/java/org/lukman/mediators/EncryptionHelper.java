@@ -1,4 +1,4 @@
-package org.swamedia.apincentrum.handlers;
+package org.lukman.mediators;
 
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
@@ -7,6 +7,7 @@ import java.util.Base64;
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
+
 
 public class EncryptionHelper {
     private static final String ALGORITHM = "AES";
