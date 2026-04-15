@@ -12,24 +12,24 @@ import javax.crypto.spec.SecretKeySpec;
 public class EncryptionHelper {
     private static final String ALGORITHM = "AES";
     private static final String CIPHERMODE = "AES/CBC/PKCS5Padding";
-    private static final String FIXED_IV = "apicentrum202509"; // 16 chars = 16 bytes
+    private static final String FIXED_IV = "4zbmlqHvpaL7kG1e"; // 16 chars = 16 bytes
     
     /**
-     * Generates a new secret key for AES encryption and returns it as a literal string (32 characters).
+     * Generates a new secret key for AES encryption and returns it as a literal string (16 characters).
      */
     public static String generateKey() {
         String CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
         SecureRandom random = new SecureRandom();
-        StringBuilder sb = new StringBuilder(32);
-        for (int i = 0; i < 32; i++) {
+        StringBuilder sb = new StringBuilder(16);
+        for (int i = 0; i < 16; i++) {
             sb.append(CHARSET.charAt(random.nextInt(CHARSET.length())));
         }
-        return sb.toString(); // literal string 32 chars
+        return sb.toString(); // literal string 16 chars
     }
 
 	public static void main(String[] args) {
 	    // pakai fixed key dari spesifikasi
-	    String key = "rzJjZuPi7aRpIiph8upXsMATMLI74U9a";
+	    String key = "prnw02DFJAQQ7MGA";
 	    System.out.println("Using secret key: " + key);
 	
 	    String json = "{\r\n"
@@ -54,9 +54,6 @@ public class EncryptionHelper {
      */
     public static String encrypt(String data, String key) {
         try {
-            if (key.length() != 32) {
-                throw new IllegalArgumentException("Key must be 32 characters (256-bit).");
-            }
 
             SecretKeySpec secretKeySpec = new SecretKeySpec(
                     key.getBytes(StandardCharsets.UTF_8), ALGORITHM);
@@ -78,9 +75,6 @@ public class EncryptionHelper {
      */
     public static String decrypt(String encryptedData, String key) {
         try {
-            if (key.length() != 32) {
-                throw new IllegalArgumentException("Key must be 32 characters (256-bit).");
-            }
 
             SecretKeySpec secretKeySpec = new SecretKeySpec(
                     key.getBytes(StandardCharsets.UTF_8), ALGORITHM);
